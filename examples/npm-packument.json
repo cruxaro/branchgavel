@@ -1,0 +1,12 @@
+{
+  "name":"@example/format-view",
+  "dist-tags":{"latest":"1.2.0"},
+  "versions":{
+    "1.2.0":{
+      "name":"@example/format-view",
+      "version":"1.2.0",
+      "dependencies":{"palette":"^1.0.0"},
+      "dist":{"tarball":"https://example.invalid/format-view-1.2.0.tgz"}
+    }
+  }
+}

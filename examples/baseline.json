@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "packages": [
+    {"name":"studio","releases":[
+      {"version":"1.0.0","features":{"export":[]},
+       "dependencies":[{"package":"codec","range":"^1.0.0"},{"package":"views","range":"^1.0.0","when":"export"}]}
+    ]},
+    {"name":"views","releases":[{"version":"1.1.0","dependencies":[{"package":"palette","range":"^1.0.0"}]}]},
+    {"name":"palette","releases":[{"version":"1.2.0"},{"version":"1.1.0"}]},
+    {"name":"codec","releases":[{"version":"1.5.0"}]}
+  ]
+}
