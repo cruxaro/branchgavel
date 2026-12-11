@@ -140,14 +140,18 @@ func uniqueJSON(decoder *json.Decoder, depth int, matchAliases bool) error {
 			if !ok {
 				return errors.New("invalid JSON member")
 			}
-			normalized := name
 			if matchAliases {
-				normalized = strings.ToLower(name)
+				for _, ch := range name {
+					if !(ch >= 'a' && ch <= 'z' || ch >= '0' && ch <= '9' ||
+						ch == '_' || ch == '-' || ch == '.') {
+						return fmt.Errorf("invalid native JSON member %q", name)
+					}
+				}
 			}
-			if _, duplicate := seen[normalized]; duplicate {
+			if _, duplicate := seen[name]; duplicate {
 				return fmt.Errorf("duplicate JSON member %q", name)
 			}
-			seen[normalized] = struct{}{}
+			seen[name] = struct{}{}
 			if err := uniqueJSON(decoder, depth+1, matchAliases); err != nil {
 				return err
 			}

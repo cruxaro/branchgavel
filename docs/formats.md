@@ -1,6 +1,6 @@
 # Input and output formats
 
-All documents use UTF-8 JSON. Catalogs, requests, saved npm metadata and locks are capped at 4 MiB. Result and plan readers accept up to 16 MiB. Exact duplicate object members are rejected, and native request and catalog decoders reject unknown fields. Schema versions are positive integers. This release accepts schema 1.
+All documents use UTF-8 JSON. Catalogs, requests, saved npm metadata and locks are capped at 4 MiB. Result and plan readers accept up to 16 MiB. Native member names use lowercase ASCII and must match their schema. Object members cannot be repeated. CLI paths must name regular files. Pass `-` to read standard input instead. This release accepts schema 1.
 
 ## Catalog and request
 

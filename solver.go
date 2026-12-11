@@ -484,8 +484,8 @@ func resolveClauses(a, b []int, pivot int) ([]int, error) {
 	_, aNegative := slices.BinarySearch(a, -pivot)
 	_, bPositive := slices.BinarySearch(b, pivot)
 	_, bNegative := slices.BinarySearch(b, -pivot)
-	if !(aPositive && bNegative || aNegative && bPositive) {
-		return nil, errors.New("resolution antecedents lack a complementary pivot")
+	if aPositive == aNegative || bPositive == bNegative || aPositive == bPositive {
+		return nil, errors.New("resolution requires exactly one complementary pivot per antecedent")
 	}
 	combined := make([]int, 0, len(a)+len(b))
 	for _, clause := range [][]int{a, b} {

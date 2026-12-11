@@ -6,7 +6,7 @@ Use it for an internal dependency catalog, a provisioning test, or a release pla
 
 ## Resolve and verify
 
-Build with Go 1.25 or later.
+Build with Go 1.25 or later on macOS or Linux.
 
 ~~~sh
 go install ./cmd/branchgavel

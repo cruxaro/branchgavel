@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"io"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -47,5 +48,15 @@ func TestCLIWorkflows(t *testing.T) {
 		strings.NewReader(lock), &output, &diagnostic)
 	if err != nil || status != 0 || !strings.Contains(output.String(), "2.1.0") {
 		t.Fatalf("upgrade plan %d %v %s", status, err, output.String())
+	}
+}
+
+func TestNamedInputMustBeARegularFile(t *testing.T) {
+	_, err := load(t.TempDir(), strings.NewReader(""), func(r io.Reader) (string, error) {
+		t.Error("attempted to decode nonregular file")
+		return "", nil
+	})
+	if err == nil {
+		t.Fatal("accepted directory as input")
 	}
 }

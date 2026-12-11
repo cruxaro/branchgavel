@@ -101,6 +101,37 @@ func TestConflictProofAndLimits(t *testing.T) {
 	}
 }
 
+func TestReflexiveRulesCannotStrengthenProofs(t *testing.T) {
+	for _, parents := range [][2][]int{
+		{{-1, 1}, {-1}},
+		{{-1}, {-1, 1}},
+	} {
+		if _, err := checkedResolution(parents[0], parents[1], 1); err == nil {
+			t.Fatal("proof replay accepted two polarities in a parent")
+		}
+		if _, err := resolveClauses(parents[0], parents[1], 1); err == nil {
+			t.Fatal("search resolver accepted two polarities in a parent")
+		}
+	}
+	c := catalog(pkg("self", release("1.0.0", dep("self", "*"))))
+	r := request(dep("self", "*"))
+	input, err := prepare(c, r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, ground := range compile(input, restrictions{}).facts {
+		for _, literal := range ground.clause {
+			if slices.Contains(ground.clause, -literal) {
+				t.Fatal("a ground fact contains complementary literals")
+			}
+		}
+	}
+	result, err := Resolve(context.Background(), c, r, Limits{})
+	if err != nil || result.Status != Resolved || len(result.Lock.Entries) != 1 {
+		t.Fatalf("reflexive dependency failed: %+v (%v)", result, err)
+	}
+}
+
 func TestFeatureClosureAndLockValidation(t *testing.T) {
 	base := release("1.0.0", Dependency{Package: "plugin", Range: "*", When: "codec"}, dep("common", "*"))
 	base.Features = map[string][]string{"ui": {"codec"}, "codec": {"ui"}, "off": nil}
@@ -196,6 +227,9 @@ func TestNPMProjection(t *testing.T) {
 	}
 	if _, err := DecodeCatalog(strings.NewReader(`{"schema":1,"Schema":2,"packages":[]}`)); err == nil {
 		t.Fatal("accepted duplicate field aliases")
+	}
+	if _, err := DecodeCatalog(strings.NewReader(`{"schema":1,"ſchema":2,"packages":[]}`)); err == nil {
+		t.Fatal("accepted Unicode field aliases")
 	}
 }
 

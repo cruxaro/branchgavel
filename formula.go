@@ -124,7 +124,13 @@ func (f *formula) add(origin Origin, terms ...[]int) {
 		clause = append(clause, part...)
 	}
 	slices.Sort(clause)
-	f.facts = append(f.facts, ground{slices.Compact(clause), origin})
+	clause = slices.Compact(clause)
+	for _, literal := range clause {
+		if _, opposite := slices.BinarySearch(clause, -literal); opposite {
+			return
+		}
+	}
+	f.facts = append(f.facts, ground{clause, origin})
 }
 
 func (f *formula) atMostOne(name string, versions []int) {

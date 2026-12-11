@@ -104,8 +104,14 @@ func checkedResolution(left, right []int, pivot int) ([]int, error) {
 		for _, literal := range clause {
 			if literal == pivot || literal == -pivot {
 				if side == 0 {
+					if leftSigns != 0 && leftSigns != literal {
+						return nil, errors.New("two pivot polarities in the left antecedent")
+					}
 					leftSigns = literal
 				} else {
+					if rightSigns != 0 && rightSigns != literal {
+						return nil, errors.New("two pivot polarities in the right antecedent")
+					}
 					rightSigns = literal
 				}
 				continue
